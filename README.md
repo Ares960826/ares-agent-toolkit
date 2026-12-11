@@ -14,7 +14,7 @@ skills/
   mineru-sciverse/    # high-fidelity PDF→Markdown (MinerU) + literature search (SciVerse)
   contrastive-reading/ # 对比阅读: anchor on papers you already know, report only the delta
   learning-mechanics/ # applied "learning mechanics" DL-engineering reference (from arXiv 2604.21691)
-  luffy-arm/           # multiple SSH targets, key/password sessions (v1.11.1 submodule)
+  luffy-arm/           # multiple SSH targets, key/password sessions (v1.11.2 submodule)
 mcp/
   servers.json        # canonical, agent-neutral MCP server defs (source of truth)
   realread/           # read papers you can already access, through your signed-in Chrome (submodule)
@@ -25,7 +25,7 @@ docs/
   COMPATIBILITY.md    # per-agent skill/MCP paths + which agents share vs. stay separate
 ```
 
-Luffy Arm v1.11.1 supports named key/password targets and keeps agents inside a small, visible login budget. See [registration and upgrade](docs/LUFFY_ARM.md).
+Luffy Arm v1.11.2 supports named key/password targets and keeps agents inside a small, visible login budget. See [registration and upgrade](docs/LUFFY_ARM.md).
 
 ## Quick start (new device)
 ```bash

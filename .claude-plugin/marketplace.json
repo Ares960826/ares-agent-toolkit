@@ -15,7 +15,7 @@
         "source": "github",
         "repo": "Ares960826/luffy-arm"
       },
-      "description": "Connect local AI agents to multiple registered SSH servers with key or user-opened password sessions, timed access and scoped shutdown, visible login budget for agents (v1.11.1).",
+      "description": "Connect local AI agents to multiple registered SSH servers with key or user-opened password sessions, timed access and scoped shutdown, visible login budget for agents (v1.11.2).",
       "homepage": "https://github.com/Ares960826/luffy-arm",
       "license": "MIT",
       "keywords": [
