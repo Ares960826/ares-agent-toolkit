@@ -1,6 +1,6 @@
-# Luffy Arm v1.9.0
+# Luffy Arm v1.10.1
 
-The toolkit pins Luffy Arm to release v1.9.0, commit 55ac001def9b4afbaa92b2099d6d123f02d9e3e9. Its product installer installs the core and ON/OFF companion skills together and removes obsolete product files. Server configuration, keys and session records remain outside the skill installation.
+The toolkit pins Luffy Arm to release v1.10.1, commit 17d31b40beb2b3e4dfb7f875072cafb3706778f1. Its product installer installs the core and ON/OFF companion skills together and removes obsolete product files. Server configuration, keys and session records remain outside the skill installation.
 
 After updating the toolkit, run `git submodule update --init --recursive` and its installer for your chosen agent. To update only Luffy Arm, use `LUFFY_ARM_DIR=/path/to/skills bash skills/luffy-arm/install.sh`; this avoids changing unrelated skills or MCP configuration.
 
@@ -19,8 +19,10 @@ luffy fullpower off --all
 
 Key authentication may prompt for the private key's passphrase. Password authentication prompts inside OpenSSH. The human enters the secret; neither mode passes it to an agent. Password sessions detach after authentication. Repeated ON reuses the verified session/key and preserves its original expiry.
 
+Agents never start logins. The installer registers a PreToolUse hook (`scripts/login-guard.py`) for Claude Code and Codex that blocks direct ssh/scp/rsync/probe commands to registered password targets; agent work and retries go through `session.py run`, which fails locally when the session is OFF. Check it with `luffy guard status`.
+
 The default target is explicit when multiple servers are registered. Existing params-only commands still work before registration. Password sessions inherit personal-account permissions, rather than the optional cc ACL isolation. Host keys must already be trusted; no remote setup is performed by target registration.
 
 Per-server skill entries can be thin local wrappers selecting a registered target ID and reading the shared Luffy Arm skill. Keep real server/account details local; they are not part of this toolkit.
 
-[Release](https://github.com/Ares960826/luffy-arm/releases/tag/v1.9.0) · [Target grammar](https://github.com/Ares960826/luffy-arm/blob/v1.9.0/references/targets.md) · [Session lifecycle](https://github.com/Ares960826/luffy-arm/blob/v1.9.0/references/user-sessions.md)
+[Release](https://github.com/Ares960826/luffy-arm/releases/tag/v1.10.1) · [Target grammar](https://github.com/Ares960826/luffy-arm/blob/v1.10.1/references/targets.md) · [Session lifecycle](https://github.com/Ares960826/luffy-arm/blob/v1.10.1/references/user-sessions.md)
