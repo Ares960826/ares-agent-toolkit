@@ -1,6 +1,6 @@
-# Luffy Arm v1.12.0
+# Luffy Arm v1.12.1
 
-The toolkit pins Luffy Arm to release v1.12.0, commit 8c42cdda1801b6a097f421d0043702804e9c3b3b. Its product installer installs the core and ON/OFF companion skills together and removes obsolete product files. Server configuration, keys and session records remain outside the skill installation.
+The toolkit pins Luffy Arm to release v1.12.1, commit 66bbe82a2f72e7893cd6c0e87b301ef421bc8806. Its product installer installs the core and ON/OFF companion skills together and removes obsolete product files. Server configuration, keys and session records remain outside the skill installation.
 
 After updating the toolkit, run `git submodule update --init --recursive` and its installer for your chosen agent. To update only Luffy Arm, use `LUFFY_ARM_DIR=/path/to/skills bash skills/luffy-arm/install.sh`; this avoids changing unrelated skills or MCP configuration.
 
@@ -25,4 +25,4 @@ The default target is explicit when multiple servers are registered. Existing pa
 
 Per-server skill entries can be thin local wrappers selecting a registered target ID and reading the shared Luffy Arm skill. Keep real server/account details local; they are not part of this toolkit.
 
-[Release](https://github.com/Ares960826/luffy-arm/releases/tag/v1.12.0) · [Target grammar](https://github.com/Ares960826/luffy-arm/blob/v1.12.0/references/targets.md) · [Session lifecycle](https://github.com/Ares960826/luffy-arm/blob/v1.12.0/references/user-sessions.md)
+[Release](https://github.com/Ares960826/luffy-arm/releases/tag/v1.12.1) · [Target grammar](https://github.com/Ares960826/luffy-arm/blob/v1.12.1/references/targets.md) · [Session lifecycle](https://github.com/Ares960826/luffy-arm/blob/v1.12.1/references/user-sessions.md)
