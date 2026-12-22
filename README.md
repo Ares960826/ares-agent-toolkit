@@ -11,15 +11,15 @@ carry MCP server definitions and a multi-agent installer.
 ## What's inside
 ```
 skills/
-  mineru-sciverse/    # high-fidelity PDF→Markdown (MinerU) + literature search (SciVerse)
   contrastive-reading/ # 对比阅读: anchor on papers you already know, report only the delta
   learning-mechanics/ # applied "learning mechanics" DL-engineering reference (from arXiv 2604.21691)
   luffy-arm/           # multiple SSH targets, key/password sessions (v1.14.0 submodule)
 mcp/
-  servers.json        # canonical, agent-neutral MCP server defs (source of truth)
+  servers.json        # canonical, agent-neutral MCP server defs (source of truth): SciVerse, MinerU cloud, …
   realread/           # read papers you can already access, through your signed-in Chrome (submodule)
 install/
   install.sh          # detect agents → symlink skills → apply MCP (native format) → fill-token notes
+  check.sh            # status of MCP servers and tokens per agent (read-only)
   apply_mcp.py        # translates servers.json into each agent's config (idempotent)
 docs/
   COMPATIBILITY.md    # per-agent skill/MCP paths + which agents share vs. stay separate
@@ -32,8 +32,6 @@ Luffy Arm v1.14.0 supports named key/password targets; password sessions ask for
 git clone --recurse-submodules <this-repo> ~/agent-toolkit   # --recurse-submodules pulls luffy-arm and realread
 cd ~/agent-toolkit
 bash install/install.sh                 # auto-detects installed agents
-# optional: also install local MinerU CLI (~2GB, offline parsing)
-bash install/install.sh --with-mineru-cli
 ```
 Then store each token **once** in the OS secret store and restart the agents. Token-gated
 servers are launched through `bin/with-secret` (installed to `~/.claude/bin/with-secret`),
@@ -60,7 +58,7 @@ All four agents implement the **Agent Skills** standard and cross-read each othe
 skill dirs, so the installer only populates `~/.claude/skills` (read by Claude/Cursor/OpenCode)
 and `~/.agents/skills` (read by Codex/Cursor/OpenCode) — never per-agent duplicates. Skills are
 symlinked to this checkout (an old copied install is moved to `~/.claude/backups/` first), so
-`git pull` updates every agent. The official `mineru` skill is not vendored: `setup.sh` installs and updates it from upstream. MCP config
+`git pull` updates every agent. For local, offline parsing install [MinerU](https://github.com/opendatalab/MinerU) and its official skill from upstream. MCP config
 is the opposite: each agent has its own file/format, so it's written four separate ways. See
 `docs/COMPATIBILITY.md`.
 
@@ -76,6 +74,6 @@ See `docs/COMPATIBILITY.md` for exact paths and the share-vs-separate matrix.
 
 ## Verify
 ```bash
-bash skills/mineru-sciverse/scripts/check.sh --online   # local tools + token source/expiry/probe
+bash install/check.sh --online   # MCP servers per agent + token source/expiry/probe
 python3 install/apply_mcp.py --agent all --home /tmp/sandbox   # safe dry test
 ```

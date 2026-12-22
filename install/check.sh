@@ -1,30 +1,12 @@
 #!/usr/bin/env bash
-# check.sh — preflight status for the MinerU + SciVerse toolkit.
-# Reports what is installed, which agent configs carry each MCP server, and each
-# token's source and expiry. Never prints secret values.
+# check.sh - status of the token-gated MCP servers: which agent configs carry each
+# server, and each token's source and expiry. Read-only; never prints secret values.
 #
-#   bash check.sh            # local checks only (JWT expiry decoded offline)
-#   bash check.sh --online   # also probe each service once; reports HTTP status only
+#   bash install/check.sh            # local checks only (JWT expiry decoded offline)
+#   bash install/check.sh --online   # also probe each service once; reports HTTP status only
 set -euo pipefail
 ONLINE=0
 [[ "${1:-}" == "--online" ]] && ONLINE=1
-
-ok()   { printf '  \033[1;32m✓\033[0m %s\n' "$*"; }
-no()   { printf '  \033[1;31m✗\033[0m %s\n' "$*"; }
-warn() { printf '  \033[1;33m!\033[0m %s\n' "$*"; }
-
-echo "MinerU + SciVerse — status"
-echo "── local tooling ──"
-command -v uv      >/dev/null 2>&1 && ok "uv: $(uv --version)"        || no "uv not found (install: curl -LsSf https://astral.sh/uv/install.sh | sh)"
-command -v mineru  >/dev/null 2>&1 && ok "mineru: $(mineru --version 2>/dev/null | head -1)" || no "mineru CLI not installed (run setup.sh)"
-command -v pdf2md  >/dev/null 2>&1 && ok "pdf2md wrapper on PATH"     || warn "pdf2md not on PATH (run setup.sh; ensure ~/.local/bin on PATH)"
-if command -v mineru-kit >/dev/null 2>&1; then
-  if mineru-kit models verify --tier standard >/dev/null 2>&1; then
-    ok "standard-tier models verified (mineru-kit models verify --tier standard)"
-  else
-    warn "standard-tier models not ready; run: mineru-kit models download --tier standard"
-  fi
-fi
 
 ONLINE="$ONLINE" python3 - <<'PY'
 import base64, json, os, shutil, subprocess, sys, time, urllib.error, urllib.request
@@ -42,9 +24,7 @@ SERVICES = [  # (server name, label, token var, required, where to get one)
     ("sciverse", "SciVerse", "SCIVERSE_API_TOKEN", True, "https://sciverse.space/tokens"),
     ("mineru-cloud", "MinerU cloud MCP", "MINERU_API_TOKEN", False, "https://mineru.net"),
 ]
-EXTRA_VARS = [  # not tied to an MCP server
-    ("MinerU CLI remote key", "MINERU_API_KEY", "only needed for `mineru parse --remote` / `mineru usage`"),
-]
+EXTRA_VARS = []  # variables not tied to an MCP server
 
 def secret_store(var):
     """Read claude-mcp:VAR the same way with-secret does. Value is returned, never printed."""

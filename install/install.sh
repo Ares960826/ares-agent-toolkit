@@ -7,21 +7,19 @@
 #
 #   bash install/install.sh                 # auto-detect installed agents
 #   bash install/install.sh --agents claude,codex
-#   bash install/install.sh --with-mineru-cli   # also install local MinerU (~2GB)
 #   bash install/install.sh --dry-run
 #
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOME_DIR="${HOME}"
 TILDE="~"   # literal ~ for messages (bash 3.2 keeps a backslash in ${var/x/\~})
-AGENTS=""; WITH_CLI=0; DRY=0
+AGENTS=""; DRY=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --agents) AGENTS="$2"; shift 2;;
-    --with-mineru-cli) WITH_CLI=1; shift;;
     --dry-run) DRY=1; shift;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0;;
+    -h|--help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 0;;
     *) echo "unknown arg: $1" >&2; exit 1;;
   esac
 done
@@ -54,10 +52,6 @@ IFS=',' read -r -a AGENT_ARR <<< "$AGENTS"
 
 # ---- 1) shared local wrapper (agent-agnostic) -------------------------------
 if [[ $DRY -eq 0 ]]; then
-  mkdir -p "$HOME_DIR/.local/bin"
-  install -m 0755 "$ROOT/skills/mineru-sciverse/pdf2md" "$HOME_DIR/.local/bin/pdf2md"
-  say "Installed pdf2md -> ~/.local/bin/pdf2md"
-  case ":$PATH:" in *":$HOME_DIR/.local/bin:"*) ;; *) note "add ~/.local/bin to PATH";; esac
   # secret wrapper used by token-gated MCP servers (path must match mcp/servers.json)
   if [[ -e "$HOME_DIR/.claude/bin/with-secret" ]]; then
     note "~/.claude/bin/with-secret already exists; left untouched"
@@ -132,12 +126,6 @@ DRY_FLAG=(); [[ $DRY -eq 1 ]] && DRY_FLAG=(--dry-run)
 AG_FLAGS=(); for ag in "${AGENT_ARR[@]}"; do AG_FLAGS+=(--agent "$ag"); done
 python3 "$ROOT/install/apply_mcp.py" "${AG_FLAGS[@]}" ${DRY_FLAG[@]+"${DRY_FLAG[@]}"}
 
-# ---- 4) optional heavy local CLI -------------------------------------------
-if [[ $WITH_CLI -eq 1 ]]; then
-  say "Installing local MinerU CLI (~2GB)…"
-  [[ $DRY -eq 1 ]] || bash "$ROOT/skills/mineru-sciverse/setup.sh" || note "mineru setup had issues; see output"
-fi
-
 cat <<EOF
 
 ────────────────────────────────────────────────────────────────────
@@ -147,7 +135,7 @@ cat <<EOF
    MinerU    MINERU_API_TOKEN    (optional)  -> https://mineru.net
  macOS : printf 'add-generic-password -U -s "claude-mcp:NAME" -a "%s" -w "VALUE"\n' "\$USER" | security -i
  Linux : secret-tool store --label="claude-mcp:NAME" service "claude-mcp:NAME"
- Check : bash ~/.claude/skills/mineru-sciverse/scripts/check.sh --online
+ Check : bash "$ROOT/install/check.sh" --online
  mineru-cloud UPLOADS documents to mineru.net: agents must ask before using it.
  RealRead needs uv, Google Chrome and one sign-in setup (no token):
    uv run --directory "$ROOT/mcp/realread" realread init
